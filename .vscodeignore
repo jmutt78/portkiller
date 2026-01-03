@@ -1,0 +1,13 @@
+**/.vscode/**
+**/*.map
+**/*.ts
+node_modules/**
+
+# Sources
+src/**
+
+# Dev
+.vscode-test/**
+
+# Misc
+.DS_Store

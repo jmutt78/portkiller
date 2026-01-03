@@ -1,0 +1,98 @@
+{
+  "name": "portkiller",
+  "displayName": "Port Killer",
+  "description": "List listening ports, show owning processes, and kill them (optionally scoped by directory).",
+  "version": "0.0.1",
+  "publisher": "mutthome",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onView:portKiller.ports"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "portKiller",
+          "title": "Port Killer",
+          "icon": "resources/portkiller.svg"
+        }
+      ]
+    },
+    "views": {
+      "portKiller": [
+        {
+          "id": "portKiller.ports",
+          "name": "Ports"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "portKiller.refresh",
+        "title": "Port Killer: Refresh"
+      },
+      {
+        "command": "portKiller.killSelected",
+        "title": "Port Killer: Kill Selected"
+      },
+      {
+        "command": "portKiller.killAll",
+        "title": "Port Killer: Kill All Listening Ports"
+      },
+      {
+        "command": "portKiller.killInWorkspace",
+        "title": "Port Killer: Kill Listening Ports In Workspace"
+      },
+      {
+        "command": "portKiller.killInDirectory",
+        "title": "Port Killer: Kill Listening Ports In Directory..."
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "portKiller.refresh",
+          "when": "view == portKiller.ports",
+          "group": "navigation"
+        },
+        {
+          "command": "portKiller.killAll",
+          "when": "view == portKiller.ports",
+          "group": "navigation"
+        },
+        {
+          "command": "portKiller.killInWorkspace",
+          "when": "view == portKiller.ports",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "portKiller.killSelected",
+          "when": "view == portKiller.ports && viewItem == portKillerProcess",
+          "group": "inline"
+        },
+        {
+          "command": "portKiller.killSelected",
+          "when": "view == portKiller.ports && viewItem == portKillerPort",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "lint": "eslint .",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.7.3"
+  }
+}
