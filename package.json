@@ -2,17 +2,34 @@
   "name": "portkiller",
   "displayName": "Port Killer",
   "description": "List listening ports, show owning processes, and kill them (optionally scoped by directory).",
-  "version": "0.0.1",
+  "version": "0.0.4",
   "publisher": "mutthome",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
-  "categories": ["Other"],
+  "categories": [
+    "Other"
+  ],
   "activationEvents": [
     "onView:portKiller.ports"
   ],
   "main": "./dist/extension.js",
   "contributes": {
+    "configuration": {
+      "title": "Port Killer",
+      "properties": {
+        "portKiller.autoRefreshIntervalMs": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 0,
+          "description": "Auto-refresh interval (ms) for the Ports view while visible. Set to 0 to disable."
+        }
+      }
+    },
     "viewsContainers": {
       "activitybar": [
         {
@@ -74,6 +91,11 @@
         {
           "command": "portKiller.killSelected",
           "when": "view == portKiller.ports && viewItem == portKillerProcess",
+          "group": "inline"
+        },
+        {
+          "command": "portKiller.killSelected",
+          "when": "view == portKiller.ports && viewItem == portKillerCommand",
           "group": "inline"
         },
         {
